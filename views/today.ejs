@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Today's Expenses</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* Reduce pie chart size */
+    #chart-container {
+      width: 300px;
+      height: 300px;
+      margin: 0 auto;
+    }
+    .total-amount {
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h2 style="text-align: center;">Today's Expenses</h2>
+
+  <!-- Chart Container -->
+  <div id="chart-container">
+    <canvas id="pieChart"></canvas>
+  </div>
+
+  <!-- Total Amount -->
+  <div class="total-amount">
+    Total: ₹<%= expenses.reduce((sum, e) => sum + e.amount, 0) %>
+  </div>
+
+  <!-- Chart Script -->
+  <script>
+    const data = {
+      labels: <%- JSON.stringify(expenses.map(e => e.category)) %>,
+      datasets: [{
+        label: 'Today\'s Expenses',
+        data: <%- JSON.stringify(expenses.map(e => e.amount)) %>,
+        backgroundColor: ['#ff6384','#36a2eb','#ffcd56','#4bc0c0','#9966ff'],
+      }]
+    };
+
+    new Chart(document.getElementById('pieChart'), {
+      type: 'pie',
+      data: data,
+      options: {
+        responsive: true,
+        maintainAspectRatio: false
+      }
+    });
+  </script>
+</body>
+</html>

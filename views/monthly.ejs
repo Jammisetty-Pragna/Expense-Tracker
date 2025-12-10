@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Monthly Expenses</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h2>Monthly Expenses</h2>
+  <canvas id="barChart"></canvas>
+  <script>
+    const grouped = {};
+    <% expenses.forEach(e => { %>
+      grouped["<%= e.date %>"] = (grouped["<%= e.date %>"] || 0) + <%= e.amount %>;
+    <% }) %>
+    const labels = Object.keys(grouped);
+    const data = Object.values(grouped);
+
+    new Chart(document.getElementById('barChart'), {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Total Spent',
+          data: data,
+          backgroundColor: '#36a2eb'
+        }]
+      }
+    });
+  </script>
+</body>
+</html>
